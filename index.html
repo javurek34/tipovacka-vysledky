@@ -212,58 +212,66 @@ const TEAMS = {
         logo: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTpgVj3MexLXOuCWhcnHbbkT8s_qWkN3KnCJA&s" 
     }
 };  
-        // --- 3. REÁLNÉ VÝSLEDKY (Zde doplňuješ data během sezóny) ---
+// --- 3. REÁLNÉ VÝSLEDKY (po GP Kataru, před GP Abú Zabí 2026) ---
+// null = výsledek není rozhodnutý nebo nemá ověřitelné vyhodnocení; body se zatím nepřidělují.
+// Zdroje F1: https://www.formula1.com/en/results/2026/drivers
+// https://www.formula1.com/en/results/2026/team
+// https://www.formula1.com/en/latest/article/whats-still-at-stake-at-the-2026-season-finale-in-abu-dhabi.6p0LSVWZQsxryT7XQfiSyP
 const REALITY = {
-    // Jméno mistra světa (např: "Verstappen")
-    champion: "Antonelli", 
+    champion: "Antonelli",
 
-    // Pořadí konstruktérů od 1. do 11. místa
-    // Příklad: ["mclaren", "redbull", "mercedes", ...]
-    constructors: ["Mercedes"], 
+    // Klíče odpovídají objektu TEAMS. Doplněné jsou pouze jisté finální pozice.
+    constructors: ["mercedes", "ferrari"],
 
-    // Vítězové týmových soubojů (H2H)
+    // H2H: celkové mistrovské body obou tipovaných jezdců získané za daný tým.
+    // Závod v Abú Zabí je bez sprintu; jeden jezdec může získat nejvýše 25 bodů.
+    // Lawson: 77 u Racing Bulls, dalších 14 získal za Red Bull.
+    // https://www.formula1.com/en/results/2026/drivers/LIALAW01/liam-lawson
     h2h: {
-        redbull: "Verstappen",   // "Verstappen" nebo "Hadjar"
-        mclaren: null,   // "Norris" nebo "Piastri"
-        ferrari: null,   // "Hamilton" nebo "Leclerc"
-        mercedes: null,  // "Russell" nebo "Antonelli"
-        williams: null,  // "Sainz" nebo "Albon"
-        aston: "Alonso",     // "Alonso" nebo "Stroll"
-        audi: null,      // "Hülkenberg" nebo "Bortoleto"
-        cadillac: null,  // "Pérez" nebo "Bottas"
-        alpine: "Gasly",    // "Gasly" nebo "Colapinto"
-        rb: "Lawson",        // "Lawson" nebo "Lindblad"
-        haas: "Bearman"       // "Ocon" nebo "Bearman"
+        redbull: "Verstappen", // 316 : 126 proti Hadjarovi
+        mclaren: "Norris",     // 274 : 182 proti Piastrimu
+        ferrari: null,        // Hamilton 275 : 256 Leclerc
+        mercedes: "Antonelli", // 427 : 282 proti Russellovi
+        williams: null,       // Sainz 11 : 5 Albon
+        aston: null,          // Alonso 7 : 0 Stroll
+        audi: null,           // Bortoleto 15 : 14 Hülkenberg
+        cadillac: null,       // Pérez 0 : 0 Bottas
+        alpine: null,         // Gasly 52 : 35 Colapinto
+        rb: "Lawson",         // 77 : 38 proti Lindbladovi
+        haas: "Bearman"       // 23 : 7; Ocon už za Haas v sezóně nenastoupí
+        // https://www.formula1.com/en/latest/article/haas-confirm-camara-will-drive-for-the-team-in-final-races-of-2026.2wYY9ymhyqr7rXcuK6S7bj
     },
 
-    // Výsledky speciálních otázek
+    // Pole: https://www.formula1.com/en/results/2026/awards/pole-positions
+    // Pit stop: https://www.formula1.com/en/results/2026/awards/fastest-pit-stops
+    // Vítězové a první body: https://www.formula1.com/en/results/2026/races
     specials: {
-        "Safety Car v Austrálii?": "NE",        // "ANO" / "NE"
-        "Celkem SC vyjede?": null,               // "<5x" / "5-7x" / "8-10x" / "10-15x" / ">15x"
-        "SC Aston vs SC Mercedes": "Mercedes",        // "Aston Martin" / "Mercedes"
-        "SC v SIN/CAN/AZE": "AZE",                // "ANI JEDNOU" / "SIN" / "AZE" / "CAN" / "2 ze 3" / "všude"
-        "DHL Fastest Pit Stop?": null,          // "Red Bull" / "McLaren" / "Ferrari"
-        "Bude v Brazílii pršet?": null,         // "ANO" / "NE"
-        "Bude v Belgii pršet?": "NE",         // "ANO" / "NE"
-        "Monako: Čas vs 2025?": "POMALEJŠÍ",           // "RYCHLEJŠÍ" / "POMALEJŠÍ"
-        "Získá Hamilton 106. výhru?": "ANO",     // "ANO" / "NE"
-        "Pit Stop pod 1.91s?": "NE",            // "ANO" / "NE"
-        "Zvítězí Ferrari v Monze?": "NE",         // "ANO" / "NE"
-        "Hadjar odjede celou sezónu?": "NE",    // "ANO" / "NE"
-        "Počet unikátních vítězů?": "5",       // Číslo (např: 5)
-        "Nasazení Full wets": "<1",            // "<1" / "1-3x" / ">3"
-        "Papaya rules": "Dodrží",                   // "Dodrží" / "Lando" / "Oscar"
-        "První body Audi vs Cadillac": "Audi",    // "Audi" / "Cadillac" / "OBA"
-        "První body Ferrari vs Aston": "Ferrari",    // "Ferrari" / "Aston" / "OBA"
-        "První body Alpine vs Williams": "Alpine",    // "Alpine" / "Williams" / "OBA"
-        "První body Haas vs Racing Bulls": "OBA",    // "Haas" / "Racing Bulls" / "OBA"
-        "Nejvíce POLES (VER vs RUS vs NOR)?": null,         // "Verstappen" / "Russell" / "Norris" / "nikdo"
-        "Nejvíce POLES (ANT vs SAI vs PIA)?": "ANT",         // "Antonelli" / "Sainz" / "Piastri" / "nikdo"
-        "Nejvíce POLES (VER vs HAM vs PIA)?": null,         // "Verstappen" / "Hamilton" / "Piastri" / "nikdo"
-        "Nejvíce POLES (VER vs LEC vs RUS)?": null,         // "Verstappen" / "Leclerc" / "Russell" / "nikdo"
-        "Kdo skončí nejhůře (ALO vs LEC vs RUS)?": "ALO",    // "Alonso" / "Leclerc" / "Russell"
-        "Kdo skončí nejhůře (STR vs PER vs LAW)?": "STR",    // "Stroll" / "Pérez" / "Lawson"
-        "Kdo skončí nejhůře (BOT vs OCO vs BOR)?": "BOT",    // "Bottas" / "Ocon" / "Bortoleto"
+        "Safety Car v Austrálii?": "NE", // pouze VSC
+        "Celkem SC vyjede?": null,
+        "SC Aston vs SC Mercedes": null, // sezónní bilance fyzických SC není ověřena
+        "SC v SIN/CAN/AZE": "AZE", // v Singapuru a Kanadě pouze VSC
+        "DHL Fastest Pit Stop?": null,
+        "Bude v Brazílii pršet?": "ANO",
+        "Bude v Belgii pršet?": "ANO", // F1 cituje Pirelli: pár kapek, i když se jelo na slickách
+        "Monako: Čas vs 2025?": "POMALEJŠÍ",
+        "Získá Hamilton 106. výhru?": "ANO",
+        "Pit Stop pod 1.91s?": null, // zatím 1,91 s (přesně), poslední GP zbývá
+        "Zvítězí Ferrari v Monze?": "NE",
+        "Hadjar odjede celou sezónu?": "NE",
+        "Počet unikátních vítězů?": null, // po Kataru 6, v Abú Zabí může přibýt sedmý
+        "Nasazení Full wets": null,
+        "Papaya rules": null, // bez jednoznačného a ověřitelného sezónního vyhodnocení
+        "První body Audi vs Cadillac": "Audi",
+        "První body Ferrari vs Aston": "Ferrari",
+        "První body Alpine vs Williams": "Alpine",
+        "První body Haas vs Racing Bulls": "OBA",
+        "Nejvíce POLES (VER vs RUS vs NOR)?": "Russell", // 3 : 6 : 4
+        "Nejvíce POLES (ANT vs SAI vs PIA)?": "Antonelli", // 8 : 0 : 0
+        "Nejvíce POLES (VER vs HAM vs PIA)?": "Verstappen", // 3 : 1 : 0
+        "Nejvíce POLES (VER vs LEC vs RUS)?": "Russell", // 3 : 0 : 6
+        "Kdo skončí nejhůře (ALO vs LEC vs RUS)?": "Alonso",
+        "Kdo skončí nejhůře (STR vs PER vs LAW)?": null,
+        "Kdo skončí nejhůře (BOT vs OCO vs BOR)?": null
     }
 };
 
