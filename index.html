@@ -220,25 +220,24 @@ const TEAMS = {
 const REALITY = {
     champion: "Antonelli",
 
-    // Klíče odpovídají objektu TEAMS. Doplněné jsou pouze jisté finální pozice.
-    constructors: ["mercedes", "ferrari"],
+    // Po Abú Zabí a penalizaci Norrise (FIA, dok. 62).
+    constructors: ["mercedes", "ferrari", "redbull", "mclaren", "rb", "alpine", "haas", "audi", "williams", "aston", "cadillac"],
 
     // H2H: celkové mistrovské body obou tipovaných jezdců získané za daný tým.
-    // Závod v Abú Zabí je bez sprintu; jeden jezdec může získat nejvýše 25 bodů.
     // Lawson: 77 u Racing Bulls, dalších 14 získal za Red Bull.
     // https://www.formula1.com/en/results/2026/drivers/LIALAW01/liam-lawson
     h2h: {
-        redbull: "Verstappen", // 316 : 126 proti Hadjarovi
-        mclaren: "Norris",     // 274 : 182 proti Piastrimu
-        ferrari: null,        // Hamilton 275 : 256 Leclerc
-        mercedes: "Antonelli", // 427 : 282 proti Russellovi
-        williams: null,       // Sainz 11 : 5 Albon
-        aston: null,          // Alonso 7 : 0 Stroll
-        audi: null,           // Bortoleto 15 : 14 Hülkenberg
-        cadillac: null,       // Pérez 0 : 0 Bottas
-        alpine: null,         // Gasly 52 : 35 Colapinto
-        rb: "Lawson",         // 77 : 38 proti Lindbladovi
-        haas: "Bearman"       // 23 : 7; Ocon už za Haas v sezóně nenastoupí
+        redbull: "Verstappen", // 341 : 130 proti Hadjarovi
+        mclaren: "Norris", // 284 : 200 proti Piastrimu
+        ferrari: "Hamilton", // 283 : 262 proti Leclercovi
+        mercedes: "Antonelli", // 442 : 294 proti Russellovi
+        williams: "Sainz", // 11 : 5 proti Albonovi
+        aston: "Alonso", // 7 : 0 proti Strollovi
+        audi: "Bortoleto", // 15 : 14 proti Hülkenbergovi
+        cadillac: "Bottas", // 0 : 0; nejlepší dojezd Bottas 13., Pérez 14.
+        alpine: "Gasly", // 54 : 35 proti Colapintovi
+        rb: "Lawson", // 77 : 38 proti Lindbladovi
+        haas: "Bearman" // 24 : 7 proti Oconovi
         // https://www.formula1.com/en/latest/article/haas-confirm-camara-will-drive-for-the-team-in-final-races-of-2026.2wYY9ymhyqr7rXcuK6S7bj
     },
 
@@ -255,12 +254,12 @@ const REALITY = {
         "Bude v Belgii pršet?": "ANO", // F1 cituje Pirelli: pár kapek, i když se jelo na slickách
         "Monako: Čas vs 2025?": "POMALEJŠÍ",
         "Získá Hamilton 106. výhru?": "ANO",
-        "Pit Stop pod 1.91s?": "NE", // zatím 1,91 s (přesně), poslední GP zbývá
+        "Pit Stop pod 1.91s?": "NE", // sezónní minimum 1,91 s (přesně), Abú Zabí 1,95 s
         "Zvítězí Ferrari v Monze?": "NE",
         "Hadjar odjede celou sezónu?": "ANO", // Výkonnostní kritérium; zdravotní absence se nepočítá.
-        "Počet unikátních vítězů?": null, // po Kataru 6, v Abú Zabí může přibýt sedmý
+        "Počet unikátních vítězů?": "6", // Verstappen už v sezóně vyhrál
         "Nasazení Full wets": "1-3x",
-        "Papaya rules": "ANO", // bez jednoznačného a ověřitelného sezónního vyhodnocení
+        "Papaya rules": "Dodrží", // Schválené ANO ve stejném formátu jako tipy
         "První body Audi vs Cadillac": "Audi",
         "První body Ferrari vs Aston": "Ferrari",
         "První body Alpine vs Williams": "Alpine",
@@ -270,8 +269,8 @@ const REALITY = {
         "Nejvíce POLES (VER vs HAM vs PIA)?": "Verstappen", // 3 : 1 : 0
         "Nejvíce POLES (VER vs LEC vs RUS)?": "Russell", // 3 : 0 : 6
         "Kdo skončí nejhůře (ALO vs LEC vs RUS)?": "Alonso",
-        "Kdo skončí nejhůře (STR vs PER vs LAW)?": null,
-        "Kdo skončí nejhůře (BOT vs OCO vs BOR)?": null
+        "Kdo skončí nejhůře (STR vs PER vs LAW)?": "Pérez",
+        "Kdo skončí nejhůře (BOT vs OCO vs BOR)?": "Bottas"
     }
 };
 
